@@ -1,0 +1,9 @@
+import './modules/sidebar';
+import './modules/flash';
+import './modules/confirm';
+import './modules/bulk-select';
+import './modules/shortcuts';
+import './modules/inspection-form';
+import './modules/photo-input';
+import './modules/date-shortcuts';
+import './modules/scanner';
