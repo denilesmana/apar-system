@@ -1,0 +1,89 @@
+services:
+  app:
+    image: ${IMAGE_NAME}:${IMAGE_TAG}
+    command: serve
+    env_file:
+      - ../.env.staging
+    environment:
+      RUN_MIGRATIONS: "true"
+    ports:
+      - target: 8080
+        published: 9050
+        protocol: tcp
+        mode: ingress
+    volumes:
+      - uploads:/var/www/html/storage/app/public
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/up"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: on-failure
+        delay: 10s
+      update_config:
+        parallelism: 1
+        order: start-first
+        failure_action: rollback
+        monitor: 60s
+      rollback_config:
+        parallelism: 1
+        order: stop-first
+
+  scheduler:
+    image: ${IMAGE_NAME}:${IMAGE_TAG}
+    command: scheduler
+    env_file:
+      - ../.env.staging
+    networks:
+      - internal
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: on-failure
+        delay: 10s
+      update_config:
+        parallelism: 1
+        order: stop-first
+        failure_action: rollback
+
+  postgres:
+    image: postgres:17-alpine
+    env_file:
+      - ../.env.staging
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: any
+        delay: 5s
+
+volumes:
+  uploads:
+  pgdata:
+
+networks:
+  internal:
+    driver: overlay
