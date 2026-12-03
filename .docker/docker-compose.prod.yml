@@ -62,7 +62,7 @@ services:
     image: postgres:17-alpine
     ports:
       - target: 5432
-        published: 5432
+        published: 5433
         protocol: tcp
         mode: host
     env_file:
