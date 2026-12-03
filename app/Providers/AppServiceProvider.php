@@ -2,13 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\Extinguisher;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
-use App\Models\Extinguisher;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -21,6 +22,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if (str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
+
         Carbon::setLocale(config('app.locale'));
         Model::preventLazyLoading(! app()->isProduction());
         Paginator::defaultView('partials.pagination');

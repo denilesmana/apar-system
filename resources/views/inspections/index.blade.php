@@ -5,8 +5,11 @@
         </x-slot:actions>
     </x-ui.page-header>
 
+    <x-ui.filter-chips name="subject" :current="$filters['subject'] ?? ''" :options="['' => 'Semua alat'] + $subjects" class="mb-3" />
+
     <form class="mb-4 grid gap-3 rounded-2xl bg-white p-4 shadow-card ring-1 ring-slate-200/70 sm:grid-cols-4">
-        <x-form.input name="q" :value="$filters['q'] ?? null" icon="search" placeholder="Kode APAR atau lokasi…" class="sm:col-span-2" />
+        <input type="hidden" name="subject" value="{{ $filters['subject'] ?? '' }}">
+        <x-form.input name="q" :value="$filters['q'] ?? null" icon="search" placeholder="Kode alat atau lokasi…" class="sm:col-span-2" />
         <x-form.input name="month" type="month" :value="$filters['month'] ?? null" />
         <div class="flex gap-2">
             <x-form.select name="condition" :value="$filters['condition'] ?? null" placeholder="Semua kondisi" class="flex-1"
@@ -19,7 +22,7 @@
         empty-description="Belum ada pengecekan yang cocok dengan filter ini." :footer="$inspections->hasPages() ? $inspections->links() : null">
         <x-slot:table>
             <thead class="bg-slate-50/80">
-                <tr><th>Waktu</th><th>APAR</th><th>Lokasi</th><th>Petugas</th><th>Kondisi</th><th>Catatan</th><th></th></tr>
+                <tr><th>Waktu</th><th>Alat</th><th>Lokasi</th><th>Petugas</th><th>Kondisi</th><th>Catatan</th><th></th></tr>
             </thead>
             <tbody>
                 @foreach ($inspections as $inspection)
@@ -28,8 +31,11 @@
                             <p class="font-semibold text-slate-800">{{ $inspection->inspected_at->translatedFormat('d M Y') }}</p>
                             <p class="text-xs text-slate-500">{{ $inspection->inspected_at->format('H:i') }}</p>
                         </td>
-                        <td><a href="{{ route('extinguishers.show', $inspection->extinguisher) }}" class="font-bold text-slate-900 hover:text-brand-600">{{ $inspection->extinguisher->code }}</a></td>
-                        <td class="max-w-52 truncate text-slate-600">{{ $inspection->extinguisher->location?->label() }}</td>
+                        <td>
+                            <a href="{{ $inspection->subjectUrl() }}" class="font-bold text-slate-900 hover:text-brand-600">{{ $inspection->subject()->code }}</a>
+                            <p class="text-xs text-slate-500">{{ $inspection->subjectLabel() }}</p>
+                        </td>
+                        <td class="max-w-52 truncate text-slate-600">{{ $inspection->subject()->location?->label() }}</td>
                         <td><span class="flex items-center gap-2"><x-ui.avatar :user="$inspection->inspector" size="sm" /> {{ $inspection->inspector->name }}</span></td>
                         <td><x-ui.badge :tone="$inspection->condition->tone()" dot>{{ $inspection->condition->label() }}</x-ui.badge></td>
                         <td class="max-w-60 truncate text-slate-500">{{ $inspection->notes ?? '—' }}</td>
@@ -44,7 +50,7 @@
                 <a href="{{ route('inspections.show', $inspection) }}" class="flex items-center gap-3 p-4 active:bg-slate-50">
                     <x-ui.avatar :user="$inspection->inspector" />
                     <div class="min-w-0 flex-1">
-                        <p class="font-bold text-slate-900">{{ $inspection->extinguisher->code }}</p>
+                        <p class="font-bold text-slate-900">{{ $inspection->subject()->code }} <span class="text-xs font-semibold text-slate-500">· {{ $inspection->subjectLabel() }}</span></p>
                         <p class="truncate text-xs text-slate-500">{{ $inspection->inspected_at->translatedFormat('d M Y, H:i') }} · {{ $inspection->inspector->name }}</p>
                     </div>
                     <x-ui.badge :tone="$inspection->condition->tone()" dot>{{ $inspection->condition->label() }}</x-ui.badge>

@@ -19,6 +19,11 @@ class Location extends Model
         return $this->hasMany(Hydrant::class);
     }
 
+    public function emergencyLights(): HasMany
+    {
+        return $this->hasMany(EmergencyLight::class);
+    }
+
     public function label(): string
     {
         return collect([$this->building, $this->floor ? "Lt. {$this->floor}" : null, $this->area])

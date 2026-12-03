@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Condition;
+use App\Enums\LightType;
+use App\Models\EmergencyLight;
 use App\Models\Extinguisher;
 use App\Models\Inspection;
 use Illuminate\View\View;
@@ -41,8 +43,27 @@ class DashboardController extends Controller
             'breakdown' => $breakdown,
             'monthly' => $this->monthlyInspections(),
             'attention' => (clone $active)->needsAttention()->with('location', 'type')->orderBy('expires_at')->limit(6)->get(),
-            'recent' => Inspection::with('extinguisher.location', 'inspector')->latest('inspected_at')->limit(6)->get(),
+            'recent' => Inspection::with([...Inspection::SUBJECT_RELATIONS, 'inspector'])->latest('inspected_at')->limit(6)->get(),
+            'lights' => $this->lightSummary(),
         ]);
+    }
+
+    /**
+     * Ringkasan per jenis lampu: total aktif, sudah dicek bulan ini, dan yang bermasalah.
+     */
+    private function lightSummary(): array
+    {
+        return collect(LightType::cases())->map(function (LightType $type) {
+            $query = EmergencyLight::active()->where('type', $type->value);
+            $total = (clone $query)->count();
+
+            return [
+                'type' => $type,
+                'total' => $total,
+                'done' => $total - (clone $query)->uninspectedThisMonth()->count(),
+                'attention' => (clone $query)->needsAttention()->count(),
+            ];
+        })->all();
     }
 
     private function monthlyInspections(): array

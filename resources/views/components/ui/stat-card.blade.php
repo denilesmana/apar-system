@@ -2,7 +2,7 @@
 
 @php
     $gradients = [
-        'brand' => 'from-brand-600 via-brand-500 to-violet-500',
+        'brand' => 'from-brand-700 via-brand-600 to-brand-500',
         'emerald' => 'from-emerald-500 to-green-600',
         'cyan' => 'from-cyan-500 to-sky-600',
         'orange' => 'from-orange-500 to-rose-500',

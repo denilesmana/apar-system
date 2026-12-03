@@ -7,3 +7,6 @@ import './modules/inspection-form';
 import './modules/photo-input';
 import './modules/date-shortcuts';
 import './modules/scanner';
+import './modules/light-form';
+import './modules/image-preview';
+import './modules/password-toggle';

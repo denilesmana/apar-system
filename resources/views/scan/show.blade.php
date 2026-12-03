@@ -24,13 +24,13 @@
             'bg-gradient-to-br from-emerald-500 to-green-600' => $tone === 'emerald',
             'bg-gradient-to-br from-amber-500 to-orange-500' => $tone === 'amber',
             'bg-gradient-to-br from-rose-500 to-red-600' => $tone === 'rose',
-            'bg-gradient-to-br from-brand-600 to-violet-500' => $tone === 'brand',
+            'bg-gradient-to-br from-brand-700 to-brand-500' => $tone === 'brand',
             'bg-gradient-to-br from-slate-500 to-slate-700' => $tone === 'slate',
         ])>
             <span class="absolute -right-10 -top-10 size-40 rounded-full bg-white/10"></span>
             <div class="relative flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <span class="grid size-9 place-items-center rounded-xl bg-white"><img src="{{ asset('images/logo-mark.png') }}" alt="" class="size-7"></span>
+                    <span class="grid size-9 place-items-center rounded-xl bg-white"><img src="{{ asset('images/cpduck-mark.png') }}" alt="" class="size-7"></span>
                     <span class="text-sm font-bold">{{ config('app.company') }}</span>
                 </div>
                 @auth

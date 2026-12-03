@@ -14,7 +14,7 @@
         @forelse ($extinguishers as $e)
             <div class="flex break-inside-avoid flex-col items-center rounded-2xl border-2 border-brand-600 bg-white p-3 text-center print:rounded-xl">
                 <div class="flex w-full items-center justify-center gap-1.5 border-b border-slate-100 pb-2">
-                    <img src="{{ asset('images/logo-mark.png') }}" alt="" class="size-6">
+                    <img src="{{ asset('images/cpduck-mark.png') }}" alt="" class="size-6">
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">{{ config('app.company') }}</span>
                 </div>
                 <div class="my-2 w-full max-w-[180px] [&>svg]:h-auto [&>svg]:w-full">{!! $e->qr_svg !!}</div>

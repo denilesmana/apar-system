@@ -12,7 +12,7 @@
             @foreach ($types as $type)
                 <div class="flex flex-col rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-200/70">
                     <div class="flex items-start justify-between gap-3">
-                        <span class="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-violet-500 text-white"><x-icon name="flame" /></span>
+                        <span class="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-brand-700 to-brand-500 text-white"><x-icon name="flame" /></span>
                         <x-ui.badge tone="brand">{{ $type->extinguishers_count }} unit</x-ui.badge>
                     </div>
                     <p class="mt-4 font-bold text-slate-900">{{ $type->name }}</p>
