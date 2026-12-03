@@ -8,20 +8,20 @@
 @theme {
     --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
-    --color-brand-50: #f2f3ff;
-    --color-brand-100: #e5e7ff;
-    --color-brand-200: #cdd0ff;
-    --color-brand-300: #a9adff;
-    --color-brand-400: #7c82ff;
-    --color-brand-500: #4b52ff;
-    --color-brand-600: #1f24f0;
-    --color-brand-700: #1717c9;
-    --color-brand-800: #1515a0;
-    --color-brand-900: #16177e;
-    --color-brand-950: #0d0d4a;
+    --color-brand-50: #fff1f3;
+    --color-brand-100: #ffe0e5;
+    --color-brand-200: #ffc6d0;
+    --color-brand-300: #ff9cad;
+    --color-brand-400: #fd6280;
+    --color-brand-500: #f43358;
+    --color-brand-600: #e8193a;
+    --color-brand-700: #c40f2f;
+    --color-brand-800: #a3102c;
+    --color-brand-900: #8a122b;
+    --color-brand-950: #4d0412;
 
     --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.04);
-    --shadow-float: 0 10px 30px -10px rgb(31 36 240 / 0.45);
+    --shadow-float: 0 10px 30px -10px rgb(232 25 58 / 0.4);
 }
 
 @layer base {

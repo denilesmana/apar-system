@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\ChecklistCategory;
 use App\Enums\CheckResult;
 use App\Enums\Condition;
 use App\Enums\MaintenanceType;
@@ -48,7 +49,7 @@ class DemoSeeder extends Seeder
         ])->map(fn (array $l) => Location::firstOrCreate(['building' => $l[0], 'floor' => $l[1], 'area' => $l[2]]));
 
         $types = ExtinguisherType::pluck('id', 'name');
-        $items = ChecklistItem::active()->get();
+        $items = ChecklistItem::active()->forCategory(ChecklistCategory::Apar)->get();
         $brands = ['Yamato', 'Servvo', 'Chubb', 'Viking'];
 
         foreach (range(1, 24) as $n) {
@@ -125,5 +126,7 @@ class DemoSeeder extends Seeder
             vendor: 'CV Mitra Proteksi',
             notes: 'Refill rutin tahunan',
         ));
+
+        $this->call([EmergencyLightSeeder::class, FloorLayoutSeeder::class]);
     }
 }

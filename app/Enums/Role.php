@@ -20,9 +20,9 @@ enum Role: string
     public function description(): string
     {
         return match ($this) {
-            self::Admin => 'Kelola semua data, refill, dan pengguna',
-            self::Petugas => 'Scan QR dan isi hasil pengecekan',
-            self::Viewer => 'Hanya melihat dashboard dan laporan',
+            self::Admin => 'Kelola semua data (APAR, Hydrant, lampu, denah), refill, dan pengguna',
+            self::Petugas => 'Scan QR dan isi pengecekan APAR serta lampu darurat',
+            self::Viewer => 'Hanya melihat dashboard, data, denah, dan laporan',
         };
     }
 

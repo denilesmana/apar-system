@@ -1,11 +1,11 @@
 <x-layouts.guest title="Masuk" class="bg-white">
     <div class="grid min-h-dvh lg:grid-cols-2">
-        <div class="relative hidden overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-violet-600 p-12 text-white lg:flex lg:flex-col">
+        <div class="relative hidden overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 p-12 text-white lg:flex lg:flex-col">
             <span class="absolute -right-24 -top-24 size-96 rounded-full bg-white/10"></span>
             <span class="absolute -bottom-32 -left-16 size-[28rem] rounded-full bg-white/5"></span>
 
             <div class="relative flex items-center gap-3">
-                <img src="{{ asset('images/logo-mark-white.png') }}" alt="" class="size-11">
+                <span class="rounded-2xl bg-white px-3 py-2 shadow-lg"><img src="{{ asset('images/cpduck-logo.png') }}" alt="{{ config('app.company') }}" class="h-9 w-auto"></span>
                 <span class="text-lg font-extrabold tracking-wide">{{ config('app.company') }}</span>
             </div>
 
@@ -29,15 +29,15 @@
 
         <div class="flex flex-col justify-center px-6 py-12 sm:px-12">
             <div class="mx-auto w-full max-w-sm">
-                <img src="{{ asset('images/logo.png') }}" alt="{{ config('app.company') }}" class="mb-8 h-20 lg:hidden">
+                <img src="{{ asset('images/cpduck-logo.png') }}" alt="{{ config('app.company') }}" class="mb-8 h-14 w-auto lg:hidden">
 
                 <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">Selamat datang 👋</h2>
                 <p class="mt-1.5 text-sm text-slate-500">Masuk untuk mulai mengecek APAR.</p>
 
                 <form method="POST" action="{{ route('login') }}" class="mt-8 space-y-5">
                     @csrf
-                    <x-form.input name="username" label="Username" icon="user" autocomplete="username" autocapitalize="none" autofocus required />
-                    <x-form.input name="password" type="password" label="Password" icon="lock" autocomplete="current-password" required />
+                    <x-form.input name="username" label="Username" icon="user" placeholder="Masukkan username" autocomplete="username" autocapitalize="none" autofocus required />
+                    <x-form.input name="password" type="password" label="Password" icon="lock" placeholder="Masukkan password" autocomplete="current-password" required />
 
                     <label class="flex items-center gap-2.5 text-sm text-slate-600">
                         <input type="checkbox" name="remember" value="1" checked class="size-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500">

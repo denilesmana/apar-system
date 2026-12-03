@@ -1,5 +1,5 @@
 <x-layouts.app title="Lokasi">
-    <x-ui.page-header title="Lokasi" subtitle="Tempat pemasangan APAR dan Hydrant: gedung, lantai, dan area." :breadcrumbs="['Master data', 'Lokasi']">
+    <x-ui.page-header title="Lokasi" subtitle="Tempat pemasangan APAR, Hydrant, dan lampu darurat: gedung, lantai, dan area." :breadcrumbs="['Master data', 'Lokasi']">
         <x-slot:actions>
             <x-ui.button :href="route('locations.create')" icon="plus">Tambah lokasi</x-ui.button>
         </x-slot:actions>
@@ -26,6 +26,8 @@
                             <a href="{{ route('extinguishers.index', ['location' => $location->id]) }}" class="font-semibold text-brand-600 hover:underline">{{ $location->extinguishers_count }} APAR</a>
                             <span class="text-slate-400">·</span>
                             <a href="{{ route('hydrants.index', ['location_id' => $location->id]) }}" class="font-semibold text-sky-700 hover:underline">{{ $location->hydrants_count }} Hydrant</a>
+                            <span class="text-slate-400">·</span>
+                            <a href="{{ route('lights.index', ['location' => $location->id]) }}" class="font-semibold text-amber-700 hover:underline">{{ $location->emergency_lights_count }} Lampu</a>
                         </td>
                         <td>
                             <div class="flex justify-end gap-1">
@@ -48,6 +50,7 @@
                     <span class="text-right">
                         <x-ui.badge tone="brand">{{ $location->extinguishers_count }} APAR</x-ui.badge>
                         <span class="mt-1 block"><x-ui.badge tone="sky">{{ $location->hydrants_count }} Hydrant</x-ui.badge></span>
+                        <span class="mt-1 block"><x-ui.badge tone="amber">{{ $location->emergency_lights_count }} Lampu</x-ui.badge></span>
                     </span>
                 </a>
             @endforeach

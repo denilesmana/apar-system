@@ -25,7 +25,7 @@
         @php
             $shortcuts = array_filter([
                 ['scan-qr-code', 'Scan QR', 'Mulai pengecekan', route('scan.index'), 'text-brand-600 bg-brand-50'],
-                ['clipboard-check', 'Belum dicek', ($progress['total'] - $progress['done']).' APAR bulan ini', route('extinguishers.index', ['inspection' => 'belum']), 'text-violet-600 bg-violet-50'],
+                ['clipboard-check', 'Belum dicek', ($progress['total'] - $progress['done']).' APAR bulan ini', route('extinguishers.index', ['inspection' => 'belum']), 'text-brand-600 bg-brand-50'],
                 Gate::allows('manage') ? ['printer', 'Cetak QR', 'Stiker untuk tabung', route('qr.print'), 'text-cyan-600 bg-cyan-50'] : null,
                 ['file-spreadsheet', 'Laporan', 'Export CSV bulanan', route('inspections.index', ['month' => now()->format('Y-m')]), 'text-emerald-600 bg-emerald-50'],
             ]);
@@ -95,7 +95,7 @@
                         <span class="text-xs font-bold text-slate-700">{{ $month['total'] }}</span>
                         <div @class([
                             'w-full max-w-14 rounded-t-xl transition-all',
-                            'bg-gradient-to-t from-brand-600 to-violet-500' => $month['current'],
+                            'bg-gradient-to-t from-brand-700 to-brand-500' => $month['current'],
                             'bg-brand-100 hover:bg-brand-200' => ! $month['current'],
                         ]) style="height: {{ max(4, $month['total'] / $max * 100) }}%"></div>
                         <span @class(['text-xs', 'font-bold text-brand-700' => $month['current'], 'text-slate-500' => ! $month['current']])>{{ $month['label'] }}</span>
@@ -104,6 +104,35 @@
             </div>
         </x-ui.card>
     </div>
+
+    <x-ui.card title="Lampu Emergency & Exit Sign" icon="lightbulb" class="mt-6">
+        <x-slot:actions>
+            <a href="{{ route('lights.index') }}" class="font-semibold text-brand-600 hover:text-brand-700">Lihat semua</a>
+        </x-slot:actions>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+            @foreach ($lights as $row)
+                @php $percent = $row['total'] ? (int) round($row['done'] / $row['total'] * 100) : 0; @endphp
+                <div class="rounded-2xl bg-slate-50/70 p-4 ring-1 ring-slate-200/70">
+                    <a href="{{ route('lights.index', ['type' => $row['type']->value]) }}" class="flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-brand-700">
+                        <x-icon :name="$row['type']->icon()" class="size-4 text-brand-600" /> {{ $row['type']->label() }}
+                        <span class="ml-auto text-xs font-semibold text-slate-500">{{ $row['total'] }} unit aktif</span>
+                    </a>
+                    <div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-200">
+                        <div class="h-full rounded-full bg-brand-600" style="width: {{ $percent }}%"></div>
+                    </div>
+                    <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                        <a href="{{ route('lights.index', ['type' => $row['type']->value, 'inspection' => 'belum']) }}" class="text-slate-600 hover:text-brand-700">
+                            <span class="font-bold text-slate-900">{{ $row['done'] }}/{{ $row['total'] }}</span> dicek bulan ini
+                        </a>
+                        <a href="{{ route('lights.index', ['type' => $row['type']->value, 'condition' => 'bermasalah']) }}" @class(['hover:underline', 'font-semibold text-orange-600' => $row['attention'], 'text-slate-500' => ! $row['attention']])>
+                            {{ $row['attention'] }} perlu tindakan
+                        </a>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </x-ui.card>
 
     <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <x-ui.card title="Perlu perhatian" icon="triangle-alert" :padding="false">
@@ -135,8 +164,8 @@
                 <a href="{{ route('inspections.show', $inspection) }}" class="flex items-center gap-3 border-t border-slate-100 px-5 py-3.5 first:border-0 hover:bg-slate-50">
                     <x-ui.avatar :user="$inspection->inspector" />
                     <span class="min-w-0 flex-1">
-                        <span class="block truncate text-sm text-slate-600"><span class="font-bold text-slate-900">{{ $inspection->inspector->name }}</span> mengecek {{ $inspection->extinguisher->code }}</span>
-                        <span class="block text-xs text-slate-500">{{ $inspection->inspected_at->diffForHumans() }} · {{ $inspection->extinguisher->location?->area }}</span>
+                        <span class="block truncate text-sm text-slate-600"><span class="font-bold text-slate-900">{{ $inspection->inspector->name }}</span> mengecek {{ $inspection->subject()->code }}</span>
+                        <span class="block text-xs text-slate-500">{{ $inspection->inspected_at->diffForHumans() }} · {{ $inspection->subjectLabel() }}{{ $inspection->subject()->location ? ' · '.$inspection->subject()->location->area : '' }}</span>
                     </span>
                     <x-ui.badge :tone="$inspection->condition->tone()" dot>{{ $inspection->condition->label() }}</x-ui.badge>
                 </a>

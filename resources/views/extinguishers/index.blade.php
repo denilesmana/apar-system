@@ -93,7 +93,7 @@
                             @if ($item->last_inspected_at)
                                 <span @class(['font-medium', 'text-slate-800' => $item->isInspectedThisMonth()])>{{ $item->last_inspected_at->translatedFormat('d M Y') }}</span>
                                 @unless ($item->isInspectedThisMonth())
-                                    <p class="text-xs font-medium text-violet-600">Belum bulan ini</p>
+                                    <p class="text-xs font-medium text-brand-600">Belum bulan ini</p>
                                 @endunless
                             @else
                                 <span class="text-slate-400">Belum pernah</span>

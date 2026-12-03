@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\ChecklistCategory;
 use App\Enums\Role;
 use App\Models\ChecklistItem;
 use App\Models\ExtinguisherType;
@@ -35,8 +36,10 @@ class MasterDataSeeder extends Seeder
             ['Label dan petunjuk pemakaian terbaca', null],
             ['Posisi mudah dijangkau, tidak terhalang', 'Tinggi gantungan maksimal ±125 cm dari lantai'],
         ])->each(fn (array $item, int $i) => ChecklistItem::firstOrCreate(
-            ['name' => $item[0]],
+            ['category' => ChecklistCategory::Apar, 'name' => $item[0]],
             ['description' => $item[1], 'sort_order' => $i + 1]
         ));
+
+        $this->call(LightChecklistSeeder::class);
     }
 }

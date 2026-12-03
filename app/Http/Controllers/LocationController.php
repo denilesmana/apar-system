@@ -16,6 +16,7 @@ class LocationController extends Controller
             ->withCount([
                 'extinguishers' => fn ($q) => $q->active(),
                 'hydrants' => fn ($q) => $q->where('is_active', true),
+                'emergencyLights' => fn ($q) => $q->active(),
             ])
             ->when($request->q, fn ($q, $term) => $q->whereLike('building', "%{$term}%")->orWhereLike('area', "%{$term}%"))
             ->orderBy('building')
@@ -53,8 +54,8 @@ class LocationController extends Controller
 
     public function destroy(Location $location): RedirectResponse
     {
-        if ($location->extinguishers()->exists() || $location->hydrants()->exists()) {
-            return back()->with('error', 'Lokasi masih dipakai oleh APAR atau Hydrant. Pindahkan asetnya dulu.');
+        if ($location->extinguishers()->exists() || $location->hydrants()->exists() || $location->emergencyLights()->exists()) {
+            return back()->with('error', 'Lokasi masih dipakai oleh APAR, Hydrant, atau lampu darurat. Pindahkan asetnya dulu.');
         }
 
         $location->delete();

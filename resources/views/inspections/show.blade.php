@@ -1,4 +1,4 @@
-@php $e = $inspection->extinguisher; @endphp
+@php $e = $inspection->subject(); @endphp
 
 <x-layouts.app :title="'Inspeksi '.$e->code">
     <x-ui.page-header :title="'Inspeksi '.$e->code" :subtitle="$inspection->inspected_at->translatedFormat('l, d F Y · H:i')" :back="route('inspections.index')"
@@ -7,7 +7,7 @@
             <x-ui.badge :tone="$inspection->condition->tone()" dot>{{ $inspection->condition->label() }}</x-ui.badge>
         </x-slot:badges>
         <x-slot:actions>
-            <x-ui.button variant="secondary" :href="route('extinguishers.show', $e)" icon="fire-extinguisher">Lihat APAR</x-ui.button>
+            <x-ui.button variant="secondary" :href="$inspection->subjectUrl()" :icon="$inspection->subjectIcon()">Lihat {{ $inspection->subjectLabel() }}</x-ui.button>
         </x-slot:actions>
     </x-ui.page-header>
 
@@ -51,7 +51,11 @@
                         <p class="text-sm font-bold text-slate-900">{{ $inspection->inspector->name }}</p>
                     </div>
                 </div>
-                <x-ui.detail label="APAR">{{ $e->code }} · {{ $e->type->name }} {{ $e->capacity_kg }} kg</x-ui.detail>
+                @if ($inspection->extinguisher_id)
+                    <x-ui.detail label="APAR">{{ $e->code }} · {{ $e->type->name }} {{ $e->capacity_kg }} kg</x-ui.detail>
+                @else
+                    <x-ui.detail :label="$inspection->subjectLabel()">{{ $e->code }}{{ $e->brand ? ' · '.$e->brand : '' }}</x-ui.detail>
+                @endif
                 <x-ui.detail label="Lokasi">{{ $e->location?->label() }}</x-ui.detail>
                 <x-ui.detail label="Catatan">{{ $inspection->notes }}</x-ui.detail>
                 @if ($inspection->latitude)

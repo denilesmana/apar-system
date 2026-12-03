@@ -29,6 +29,8 @@
                 <x-nav.link :href="route('scan.index')" icon="scan-qr-code" :active="$is('scan.*')">Scan QR</x-nav.link>
                 <x-nav.link :href="route('extinguishers.index')" icon="fire-extinguisher" :active="$is('extinguishers.*', 'maintenances.*')" :badge="$attentionCount ?: null">Daftar APAR</x-nav.link>
                 <x-nav.link :href="route('hydrants.index')" icon="map-pin" :active="$is('hydrants.*')">Daftar Hydrant</x-nav.link>
+                <x-nav.link :href="route('lights.index')" icon="lightbulb" :active="$is('lights.*')">Lampu Darurat</x-nav.link>
+                <x-nav.link :href="route('layouts.index')" icon="map" :active="$is('layouts.*')">Denah Layout</x-nav.link>
                 <x-nav.link :href="route('inspections.index')" icon="clipboard-check" :active="$is('inspections.*')">Riwayat Inspeksi</x-nav.link>
             </div>
 

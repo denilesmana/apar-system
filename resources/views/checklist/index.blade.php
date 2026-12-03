@@ -1,9 +1,12 @@
 <x-layouts.app title="Checklist">
-    <x-ui.page-header title="Checklist pengecekan" subtitle="Poin yang harus dicek petugas setiap inspeksi. Urutan di sini = urutan di form." :breadcrumbs="['Master data', 'Checklist']">
+    <x-ui.page-header title="Checklist pengecekan" subtitle="Poin yang harus dicek petugas setiap inspeksi, per jenis alat. Urutan di sini = urutan di form." :breadcrumbs="['Master data', 'Checklist']">
         <x-slot:actions>
-            <x-ui.button :href="route('checklist.create')" icon="plus">Tambah poin</x-ui.button>
+            <x-ui.button :href="route('checklist.create', ['category' => $category->value])" icon="plus">Tambah poin {{ $category->label() }}</x-ui.button>
         </x-slot:actions>
     </x-ui.page-header>
+
+    <x-ui.filter-chips name="category" :current="$category->value" class="mb-4"
+        :options="collect($categories)->mapWithKeys(fn ($c) => [$c->value => $c->label()])" />
 
     <x-ui.card :padding="false" class="max-w-3xl">
         @forelse ($items as $item)
@@ -23,7 +26,7 @@
                 </div>
             </div>
         @empty
-            <x-ui.empty-state icon="list-checks" title="Checklist masih kosong" description="Tambahkan poin seperti tekanan manometer, segel, dan selang." />
+            <x-ui.empty-state icon="list-checks" :title="'Checklist '.$category->label().' masih kosong'" description="Tambahkan poin yang harus dicek petugas untuk alat ini." />
         @endforelse
     </x-ui.card>
 </x-layouts.app>
