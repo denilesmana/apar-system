@@ -90,7 +90,7 @@
             @endguest
         </div>
 
-        <div class="safe-bottom fixed inset-x-0 bottom-0 border-t border-slate-200 bg-white/95 backdrop-blur">
+        <div class="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 backdrop-blur">
             <div class="mx-auto max-w-md space-y-2 p-4">
                 @guest
                     <x-ui.button size="lg" class="w-full" icon="lock" :href="route('login')">Masuk untuk mengisi pengecekan</x-ui.button>

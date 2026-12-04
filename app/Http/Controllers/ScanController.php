@@ -17,7 +17,10 @@ class ScanController extends Controller
             ->firstOrFail();
 
         if (auth()->guest() && $extinguisher->is_active) {
+            // Setelah login petugas langsung ke form inspeksi APAR ini;
+            // viewer (tanpa hak inspeksi) diarahkan ke detail APAR oleh LoginController.
             redirect()->setIntendedUrl(route('inspections.create', $extinguisher));
+            session()->put('scan.extinguisher', $extinguisher->id);
         }
 
         return view('scan.show', compact('extinguisher'));

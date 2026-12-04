@@ -34,6 +34,14 @@ class LoginController extends Controller
         $request->session()->regenerate();
         $request->user()->forceFill(['last_login_at' => now()])->save();
 
+        $scanned = $request->session()->pull('scan.extinguisher');
+
+        if ($scanned && ! $request->user()->canInspect()) {
+            $request->session()->forget('url.intended');
+
+            return redirect()->route('extinguishers.show', $scanned);
+        }
+
         return redirect()->intended(route('dashboard'));
     }
 
